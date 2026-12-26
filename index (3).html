@@ -1,0 +1,474 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>المحنك — قبل الخدمة، تشخيص</title>
+<meta name="description" content="المحنك: وكالة تسويق تبدأ بالتشخيص. أربعتاشر يوم نقرا فيها أرقامك، وبعدها تقرر إنت.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@200;300;400;500&family=IBM+Plex+Mono:wght@300;400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --void:#080706; --void2:#0C0B09; --bone:#EDE6D9; --sand:#B99B6E;
+  --dim:rgba(237,230,217,.46); --dim2:rgba(237,230,217,.28);
+  --line:rgba(237,230,217,.14); --line2:rgba(237,230,217,.08);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--void);color:var(--bone);font-family:"Tajawal",system-ui,sans-serif;font-weight:300;line-height:1.7;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+.mono{font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.26em;text-transform:uppercase;color:var(--dim);font-weight:400}
+a{color:inherit}
+.wrap{max-width:1420px;margin:0 auto;padding:0 62px;position:relative}
+.plate{position:fixed;inset:-10% -12% -16% -12%;z-index:0;background:url(plate.jpg) center 30%/cover no-repeat;will-change:transform;transform:scale(1.04)}
+.veil{position:fixed;inset:0;z-index:1;pointer-events:none;background:radial-gradient(120% 90% at 78% 8%, rgba(0,0,0,0) 0%, rgba(0,0,0,.30) 58%, rgba(0,0,0,.72) 100%),linear-gradient(to top, rgba(8,7,6,.94) 0%, rgba(8,7,6,.35) 34%, rgba(8,7,6,0) 62%)}
+.grain{position:fixed;inset:0;z-index:2;pointer-events:none;background:url(grain.png);opacity:.13;mix-blend-mode:overlay;background-size:512px}
+.frame{position:fixed;inset:22px;z-index:3;pointer-events:none;border:1px solid rgba(237,230,217,.10)}
+
+/* nav */
+.nav{position:fixed;top:0;right:0;left:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:30px;padding:42px 62px 26px;background:linear-gradient(to bottom,rgba(8,7,6,.94) 0%,rgba(8,7,6,.72) 55%,rgba(8,7,6,0) 100%);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+.brand{font-size:19px;font-weight:400;letter-spacing:.04em;text-decoration:none;display:flex;align-items:center;gap:9px}
+.brand s{text-decoration:none;color:var(--sand);font-size:9px}
+.nav nav{display:flex;gap:32px}
+.nav nav a{color:var(--dim);text-decoration:none;font-size:12.5px;font-weight:300;transition:color .25s}
+.nav nav a:hover{color:var(--bone)}
+.nav .loc{color:var(--dim)}
+
+/* hero */
+.hero{position:relative;z-index:5;height:100vh;min-height:680px;display:flex;flex-direction:column;justify-content:flex-end;padding:0 62px 92px}
+.kick{display:flex;align-items:center;gap:14px;margin-bottom:26px;width:100%;border-top:1px solid rgba(237,230,217,.18);padding-top:22px}
+h1{margin:0;font-weight:200;font-size:clamp(60px,9.4vw,162px);line-height:.98;letter-spacing:-.015em;color:var(--bone)}
+h1 .b{color:var(--sand);opacity:.92}
+.hero-row{display:flex;align-items:flex-end;justify-content:space-between;gap:40px;margin-top:46px}
+.tags{display:flex;gap:28px;align-items:center}
+.tags span{position:relative;padding-right:16px}
+.tags span::before{content:"";position:absolute;right:0;top:50%;width:4px;height:4px;background:var(--sand);opacity:.75;transform:translateY(-50%)}
+.cue{display:flex;flex-direction:column;align-items:center;gap:12px;min-width:44px}
+.cue i{display:block;width:1px;height:64px;background:linear-gradient(to bottom,rgba(237,230,217,0),rgba(237,230,217,.6));animation:drop 2.6s ease-in-out infinite}
+@keyframes drop{0%,100%{transform:scaleY(.35);opacity:.4;transform-origin:top}50%{transform:scaleY(1);opacity:1;transform-origin:top}}
+.side-note{position:absolute;left:62px;bottom:92px;display:flex;align-items:flex-end;gap:14px;opacity:.55}
+.side-note i{display:block;width:1px;height:86px;background:linear-gradient(to top,rgba(237,230,217,.5),rgba(237,230,217,0))}
+.side-note div{display:flex;flex-direction:column;gap:6px}
+
+/* generic dark sections */
+.sec{position:relative;z-index:5;background:rgba(8,7,6,.965);padding:120px 0 0}
+.sec+.sec{border-top:1px solid var(--line2)}
+.sec-head{display:flex;justify-content:space-between;align-items:baseline;padding-bottom:22px;border-bottom:1px solid var(--line);gap:20px}
+.sec-head .num{color:var(--sand);opacity:.85}
+h2{font-weight:200;font-size:clamp(30px,3.8vw,56px);line-height:1.24;margin:50px 0 18px;letter-spacing:-.01em}
+h2 em{font-style:normal;color:var(--sand)}
+.lead{max-width:56ch;color:rgba(237,230,217,.62);font-size:15px;line-height:1.95;margin:0 0 64px;font-weight:300}
+</style>
+</head>
+<body>
+<div class="plate" id="plate"></div>
+<div class="veil"></div>
+<div class="grain"></div>
+<div class="frame"></div>
+<style>
+/* statement */
+.stmt{position:relative;z-index:5;background:rgba(8,7,6,.93);padding:140px 0 150px;border-top:1px solid var(--line2)}
+.stmt .big{font-weight:200;font-size:clamp(28px,4.1vw,60px);line-height:1.35;margin:0;max-width:24ch;letter-spacing:-.01em}
+.stmt .big u{text-decoration:none;color:var(--sand)}
+.stmt-facts{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:78px;border-top:1px solid var(--line)}
+.stmt-facts div{padding:22px 26px 0 0;border-left:1px solid var(--line2)}
+.stmt-facts div:first-child{border-left:0;padding-right:0}
+.stmt-facts b{display:block;font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.24em;color:var(--sand);margin-bottom:10px;font-weight:400}
+.stmt-facts p{margin:0;font-size:14px;line-height:1.9;color:rgba(237,230,217,.55)}
+
+/* diagnosis rows */
+.drows{border-top:1px solid var(--line)}
+.drow{display:grid;grid-template-columns:104px 1.05fr 1fr 148px;gap:26px;align-items:baseline;padding:19px 0;border-bottom:1px solid var(--line2);transition:background .3s}
+.drow:hover{background:rgba(237,230,217,.02)}
+.drow .dn{font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.18em;color:var(--sand);opacity:.8}
+.drow h3{margin:0;font-weight:300;font-size:clamp(19px,2vw,26px)}
+.drow p{margin:0;color:rgba(237,230,217,.45);font-size:13.5px;line-height:1.8}
+.drow .out{text-align:left;font-family:"IBM Plex Mono",monospace;font-size:9.5px;letter-spacing:.16em;color:var(--dim2)}
+
+/* doors */
+.doors{display:grid;grid-template-columns:repeat(2,1fr);gap:0;border-top:1px solid var(--line)}
+.door{padding:40px 34px 46px;border-bottom:1px solid var(--line2);border-left:1px solid var(--line2);position:relative}
+.door:nth-child(odd){border-left:0}
+.door .n{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.22em;color:var(--sand);opacity:.75}
+.door h3{font-weight:200;font-size:clamp(30px,3.2vw,44px);margin:16px 0 10px;line-height:1.1}
+.door p{margin:0 0 20px;color:rgba(237,230,217,.5);font-size:13.5px;line-height:1.9;max-width:34ch}
+.door .m{display:flex;gap:26px;border-top:1px solid var(--line2);padding-top:12px;font-family:"IBM Plex Mono",monospace;font-size:10px;letter-spacing:.18em;color:var(--dim2)}
+.door .m b{color:var(--sand);font-weight:400}
+
+/* services */
+.rows{border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:76px 1fr 260px;align-items:center;gap:28px;padding:26px 0;border-bottom:1px solid var(--line2)}
+.row .ix{color:var(--sand);opacity:.7;font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.2em}
+.row h3{margin:0;font-weight:300;font-size:clamp(22px,2.5vw,36px);letter-spacing:-.005em}
+.row p{margin:0;text-align:left;color:rgba(237,230,217,.56);font-size:13px}
+.ghost{position:absolute;left:-150px;top:60px;font-weight:200;font-size:300px;line-height:1;color:rgba(237,230,217,.045);writing-mode:vertical-rl;transform:rotate(180deg);pointer-events:none;user-select:none;z-index:0}
+.sec-head,.sec h2,.sec .lead,.rows,.band,.foot-band{position:relative;z-index:1}
+</style>
+<style>
+/* ledger */
+.ledger{border-top:1px solid var(--line)}
+.lhead,.lrow{display:grid;grid-template-columns:1.05fr 1.25fr .8fr .8fr 1fr;gap:0}
+.lhead{border-bottom:1px solid var(--line);padding-bottom:14px}
+.lhead div{font-family:"IBM Plex Mono",monospace;font-size:9.5px;letter-spacing:.22em;color:var(--dim2);text-transform:uppercase;padding-left:18px}
+.lrow{border-bottom:1px solid var(--line2);padding:20px 0;align-items:baseline}
+.lrow div{font-size:14px;padding-left:18px}
+.lrow .k{font-weight:400}
+.lrow .v{font-family:"IBM Plex Mono",monospace;font-size:13px;color:rgba(237,230,217,.38);letter-spacing:.1em}
+.lrow .u{font-size:12px;color:rgba(237,230,217,.4)}
+
+/* plan */
+.phases{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line)}
+.phase{padding:34px 30px 42px;border-left:1px solid var(--line2)}
+.phase:first-child{border-left:0;padding-right:0}
+.phase .ph{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:20px}
+.phase .ph b{font-weight:300;font-size:22px}
+.phase .ph span{font-family:"IBM Plex Mono",monospace;font-size:10px;letter-spacing:.2em;color:var(--sand)}
+.phase ul{list-style:none;margin:0;padding:0}
+.phase li{font-size:13.5px;color:rgba(237,230,217,.5);line-height:1.9;padding:8px 0;border-bottom:1px solid var(--line2)}
+.phase li:last-child{border:0}
+
+/* measure */
+.figs{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line)}
+.fig{padding:34px 26px 44px;border-left:1px solid var(--line2)}
+.fig:first-child{border-left:0;padding-right:0}
+.fig b{display:block;font-weight:200;font-size:clamp(34px,4vw,58px);color:rgba(237,230,217,.28);line-height:1;margin-bottom:16px;letter-spacing:.02em}
+.fig span{display:block;font-size:14px;margin-bottom:6px}
+.fig p{margin:0;font-size:12.5px;line-height:1.85;color:rgba(237,230,217,.42)}
+
+/* price */
+.prices{border-top:1px solid var(--line)}
+.prow{display:grid;grid-template-columns:.85fr 1.3fr .85fr;gap:0;align-items:center;padding:30px 0;border-bottom:1px solid var(--line2)}
+.prow .nm h3{margin:0;font-weight:200;font-size:clamp(24px,2.6vw,34px)}
+.prow .nm span{font-family:"IBM Plex Mono",monospace;font-size:10px;letter-spacing:.2em;color:var(--dim2)}
+.prow .inc{font-size:13.5px;color:rgba(237,230,217,.62);line-height:1.9;padding-left:26px}
+.prow .amt{text-align:left;font-family:"IBM Plex Mono",monospace;font-size:15px;color:rgba(237,230,217,.6);letter-spacing:.12em}
+.prow.hot .nm h3{color:var(--sand)}
+.prow.hot .amt{color:var(--bone)}
+
+/* nots */
+.nots{display:grid;grid-template-columns:1fr 1fr;gap:0 60px;border-top:1px solid var(--line);padding-top:6px}
+.not{display:grid;grid-template-columns:24px 1fr;gap:14px;padding:18px 0;border-bottom:1px solid var(--line2);font-size:14px;line-height:1.85;color:rgba(237,230,217,.5)}
+.not i{color:var(--sand);font-style:normal;font-family:"IBM Plex Mono",monospace;font-size:12px;opacity:.8}
+.not s{color:rgba(237,230,217,.85);text-decoration:line-through;text-decoration-color:rgba(185,155,110,.5)}
+
+/* contact */
+.cta{padding:130px 0 140px;border-top:1px solid var(--line2);position:relative;z-index:5;background:rgba(8,7,6,.97)}
+.cta h2{margin-top:0}
+.cfield{margin-top:44px;max-width:640px}
+.cfield .lbl{display:flex;justify-content:space-between;margin-bottom:10px}
+.cfield .in{display:flex;border-bottom:1px solid rgba(237,230,217,.35)}
+.cfield input{flex:1;background:transparent;border:0;color:var(--bone);font-family:"IBM Plex Mono",monospace;font-size:15px;padding:12px 0 12px 18px;outline:none;direction:ltr;text-align:left}
+.cfield input::placeholder{color:rgba(237,230,217,.3)}
+.cfield button{background:var(--bone);color:var(--void);border:0;font-family:"Tajawal";font-weight:500;font-size:13.5px;padding:0 26px;display:flex;align-items:center;gap:10px;cursor:pointer;white-space:nowrap}
+.cfield .say{margin:16px 0 0;font-size:12.5px;color:rgba(237,230,217,.45);line-height:1.9;min-height:20px}
+.cfield .say.on{color:var(--sand)}
+.cmeta{display:flex;gap:44px;margin-top:56px;flex-wrap:wrap}
+.cmeta div{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.2em;color:var(--dim)}
+.cmeta a{text-decoration:none;color:var(--bone);border-bottom:1px solid rgba(237,230,217,.3);padding-bottom:2px}
+
+/* footer */
+footer{position:relative;z-index:5;background:var(--void2);border-top:1px solid var(--line)}
+.f-in{display:flex;justify-content:space-between;align-items:center;gap:24px;padding:34px 0}
+.f-links{display:flex;gap:24px;font-size:12px;color:var(--dim)}
+.f-links a{text-decoration:none}
+.f-note{padding:0 0 44px;font-size:11.5px;color:rgba(237,230,217,.32);line-height:2;max-width:72ch}
+
+/* motion */
+.rv{opacity:0;transform:translateY(18px);transition:opacity .9s cubic-bezier(.22,.61,.36,1),transform .9s cubic-bezier(.22,.61,.36,1)}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.cue i{animation:none}}
+</style>
+<style>
+@media (max-width:860px){
+  .frame{inset:12px}
+  .wrap{padding:0 24px}
+  .nav{padding:26px 24px 18px}
+  .nav nav{display:none}
+  .nav .loc{display:block;font-size:9px;letter-spacing:.18em}
+  .hero{padding:0 24px 56px;min-height:620px;height:92vh}
+  h1{font-size:clamp(44px,13vw,72px);line-height:1.02}
+  .kick{margin-bottom:20px;padding-top:16px}
+  .hero-row{margin-top:30px}
+  .tags{gap:14px;flex-wrap:wrap}
+  .tags span{font-size:9.5px;letter-spacing:.16em;padding-right:12px}
+  .cue i{height:42px}
+  .side-note{display:none}
+  .sec{padding:76px 0 0}
+  h2{font-size:30px;margin:30px 0 12px}
+  .lead{font-size:13.5px;margin-bottom:38px}
+  .stmt{padding:84px 0 90px}
+  .stmt .big{font-size:26px;line-height:1.45}
+  .stmt-facts{grid-template-columns:1fr;margin-top:48px}
+  .stmt-facts div{border-left:0;border-bottom:1px solid var(--line2);padding:18px 0 20px}
+  .drow{grid-template-columns:52px 1fr;gap:14px;padding:15px 0}
+  .drow p{grid-column:2/3;font-size:12px}
+  .drow .out{grid-column:2/3;text-align:right;font-size:9px;margin-top:2px}
+  .drow h3{font-size:17px}
+  .doors{grid-template-columns:1fr}
+  .door{border-left:0;padding:26px 0 30px}
+  .door h3{font-size:30px;margin:10px 0 8px}
+  .ghost{display:none}
+  .row{grid-template-columns:44px 1fr;gap:14px;padding:18px 0}
+  .row p{display:none}
+  .lhead{display:none}
+  .lrow{grid-template-columns:1fr 1fr;padding:14px 0}
+  .lrow div{padding-left:0;font-size:13px}
+  .lrow .k{grid-column:1/-1;margin-bottom:6px}
+  .phases{grid-template-columns:1fr}
+  .phase{border-left:0;padding:24px 0 26px;border-bottom:1px solid var(--line2)}
+  .figs{grid-template-columns:1fr 1fr}
+  .fig{padding:22px 16px 28px}
+  .fig:nth-child(odd){border-left:0;padding-right:0}
+  .fig b{font-size:34px}
+  .prow{grid-template-columns:1fr;gap:10px;padding:22px 0}
+  .prow .inc{padding-left:0}
+  .prow .amt{text-align:right;margin-top:4px}
+  .nots{grid-template-columns:1fr;gap:0}
+  .cta{padding:80px 0 90px}
+  .cfield .in{display:block;border-bottom:0}
+  .cfield input{width:100%;border-bottom:1px solid rgba(237,230,217,.35);padding:10px 0}
+  .cfield button{width:100%;height:46px;margin-top:16px;justify-content:center}
+  .cmeta{gap:18px;flex-direction:column;margin-top:38px}
+  .f-in{flex-direction:column;align-items:flex-start;gap:14px}
+  .f-links{gap:16px;flex-wrap:wrap}
+}
+</style>
+<div class="plate" id="plate"></div>
+<div class="veil"></div>
+<div class="grain"></div>
+<div class="frame"></div>
+
+<div class="nav">
+  <a class="brand" href="#top"><s>▪</s> المحنك</a>
+  <nav><a href="#diag">التشخيص</a><a href="#svc">الخدمات</a><a href="#ledger">السجل</a><a href="#price">السعر</a></nav>
+  <div class="loc mono">[ المدينة ]</div>
+</div>
+
+<section class="hero" id="top">
+  <div class="side-note"><i></i><div><span class="mono">ملف [ ]</span><span class="mono">تشخيص</span><span class="mono">[ المدينة ]</span></div></div>
+  <div class="kick mono">وكالة تسويق — ٢٠٢٦</div>
+  <h1>قبل الخدمة،<br><span class="b">تشخيص.</span></h1>
+  <div class="hero-row">
+    <div class="tags mono"><span>١٤ يوم</span><span>٩ خدمات</span><span>قرار على أرقامك</span></div>
+    <div class="cue"><i></i><span class="mono">اسحب</span></div>
+  </div>
+</section>
+
+<section class="stmt">
+  <div class="wrap">
+    <p class="big rv">العميل في السوق ده اتلسع قبل كده. حد واخد منه فلوس، وبعتله تقرير مليان أرقام <u>مش أرقامه</u>، وقاله الشهر الجاي أحسن.</p>
+    <div class="stmt-facts">
+      <div class="rv"><b>٠١</b><p>بنقيس قبل ما نوعد. مفيش خطة بتتكتب قبل ما نشوف حسابك.</p></div>
+      <div class="rv"><b>٠٢</b><p>باب واحد في كل مرة: طلب، ثقة، سعر، ولا وصول.</p></div>
+      <div class="rv"><b>٠٣</b><p>المقياس مكتوب قبل الشغل، وإنت اللي بتوافق عليه.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="diag">
+  <div class="wrap">
+    <div class="sec-head"><span class="mono num">٠٢ — التشخيص</span><span class="mono">ملف تشخيص · صفحة [ ]</span></div>
+    <h2 class="rv">إيه اللي بيحصل في <em>الأربعتاشر يوم</em></h2>
+    <p class="lead rv">مفيش هنا وعد بنتيجة. فيه خطوات، وكل خطوة ليها مخرج مكتوب بتستلمه — والملف في الآخر بيحدد الباب والسعر.</p>
+    <div class="drows">
+      <div class="drow rv"><div class="dn">اليوم ٠١</div><h3>نجيب الرقم الأول</h3><p>نفتح الإعلانات والتحليلات، ونطلع أرقام آخر ٩٠ يوم.</p><div class="out">المخرج — ملف أرقام</div></div>
+      <div class="drow rv"><div class="dn">اليوم ٠٢</div><h3>نفصل الزيارة عن الطلب</h3><p>مين دخل، ومين اشترى، والفرق بينهم فين.</p><div class="out">المخرج — قمع واضح</div></div>
+      <div class="drow rv"><div class="dn">اليوم ٠٣</div><h3>نقرا اللي بيوقف الناس</h3><p>صفحة المنتج، الشحن، الدفع، ولا السعر.</p><div class="out">المخرج — قائمة عوائق</div></div>
+      <div class="drow rv"><div class="dn">اليوم ٠٤</div><h3>نقيس الإعلان على الطلب</h3><p>كام طلب جاي من كل ريال، مش كام لايك.</p><div class="out">المخرج — تكلفة الطلب</div></div>
+      <div class="drow rv"><div class="dn">اليوم ٠٥</div><h3>نرتب الفئات</h3><p>إيه اللي بيتباع فعلًا، وإيه اللي واخد ميزانية على الفاضي.</p><div class="out">المخرج — ترتيب الفئات</div></div>
+      <div class="drow rv"><div class="dn">اليوم ٠٦</div><h3>نشوف المنافس</h3><p>٣ منافسين، بأرقام ظاهرة مش بتقديرات.</p><div class="out">المخرج — مقارنة</div></div>
+      <div class="drow rv"><div class="dn">اليوم ٠٧</div><h3>نحدد الباب</h3><p>من الأربعة: طلب، ثقة، سعر، ولا وصول.</p><div class="out">المخرج — باب واحد</div></div>
+      <div class="drow rv"><div class="dn">اليوم ٠٨</div><h3>نكتب الخطة</h3><p>٩٠ يوم، بأولويات، وكل بند ليه مقياس.</p><div class="out">المخرج — خطة ٩٠ يوم</div></div>
+      <div class="drow rv"><div class="dn">اليوم ٠٩</div><h3>نتفق على المقياس</h3><p>الرقم اللي هنتحاسب عليه، مكتوب قبل ما نبدأ.</p><div class="out">المخرج — مقياس موقّع</div></div>
+      <div class="drow rv"><div class="dn">اليوم ١٠</div><h3>نجهز التنفيذ</h3><p>مين بيعمل إيه، وإمتى، وبأي ميزانية.</p><div class="out">المخرج — جدول تنفيذ</div></div>
+      <div class="drow rv"><div class="dn">اليوم ١١</div><h3>نراجع معاك</h3><p>جلسة واحدة، بنعدّل قبل ما نبدأ.</p><div class="out">المخرج — نسخة معدّلة</div></div>
+      <div class="drow rv"><div class="dn">اليوم ١٢</div><h3>نسلّم الملف</h3><p>تقرير التشخيص، والباب اللي اخترناه، والسعر.</p><div class="out">المخرج — ملف التشخيص</div></div>
+    </div>
+    <div class="foot-band" style="padding:18px 0 90px"><span class="mono">اليوم ١٣–١٤: مراجعة وتسليم · كل رقم مصدره حسابك</span></div>
+  </div>
+</section>
+
+<section class="sec" id="doors">
+  <div class="wrap">
+    <div class="sec-head"><span class="mono num">٠٣ — الأبواب</span><span class="mono">واحد بس بيتفتح كل مرة</span></div>
+    <h2 class="rv">أربع أبواب. واحد منهم <em>مقفول عندك</em>.</h2>
+    <p class="lead rv">كل مشروع بيقف عند باب واحد. لو فتحت الأربعة في نفس الوقت، الميزانية بتتفرّق ومحدش بيعرف إيه اللي جاب النتيجة.</p>
+    <div class="doors">
+      <div class="door rv"><div class="n">الباب ٠١</div><h3>الطلب</h3><p>فيه زيارات وضغط، ومفيش طلبات بتوصل. الإعلان بيصرف والرقم ثابت.</p><div class="m"><span><b>بيفتحه</b> المساحات · المحتوى</span><span><b>المقياس</b> تكلفة الطلب</span></div></div>
+      <div class="door rv"><div class="n">الباب ٠٢</div><h3>الثقة</h3><p>الناس بتدخل المتجر وبتقفل قبل ما تشتري. الشكل بيقول حاجة تانية غير الكلام.</p><div class="m"><span><b>بيفتحه</b> التصميم · الهوية</span><span><b>المقياس</b> نسبة التحويل</span></div></div>
+      <div class="door rv"><div class="n">الباب ٠٣</div><h3>السعر</h3><p>بيوصلوا للسلة وبيسيبوها. السعر أو الشحن أو الدفع بيوقفهم في آخر خطوة.</p><div class="m"><span><b>بيفتحه</b> حلول الأعمال</span><span><b>المقياس</b> السلة المتروكة</span></div></div>
+      <div class="door rv"><div class="n">الباب ٠٤</div><h3>الوصول</h3><p>اللي بيشتري بيرجع، بس السوق كله مش عارف إنك موجود.</p><div class="m"><span><b>بيفتحه</b> SEO · السوشيال · الموشن</span><span><b>المقياس</b> الظهور</span></div></div>
+    </div>
+    <div class="foot-band" style="padding:18px 0 90px"><span class="mono">الباب بيتحدد في اليوم ٠٧، مش في أول اجتماع</span></div>
+  </div>
+</section>
+
+<section class="sec" id="svc">
+  <div class="wrap">
+    <div class="ghost">خدمات</div>
+    <div class="sec-head"><span class="mono num">٠٤ — الخدمات</span><span class="mono">تسعة، ولا واحدة بتتباع لوحدها</span></div>
+    <h2 class="rv">التسعة كلها موجودة.<br>اللي بيتغيّر هو <em>الترتيب</em>.</h2>
+    <p class="lead rv">مش بنبيعك خدمة قبل ما نعرف الباب المسدود. كل خدمة هنا مربوطة بمشكلة وبرقم — والرقم بيتكتب قبل التنفيذ، مش بعده.</p>
+    <div class="rows">
+      <div class="row rv"><div class="ix">٠١</div><h3>شراء المساحات</h3><p>كام طلب من كل ريال</p></div>
+      <div class="row rv"><div class="ix">٠٢</div><h3>التصميم الجرافيكي</h3><p>الوضوح قبل الجمال</p></div>
+      <div class="row rv"><div class="ix">٠٣</div><h3>الهوية</h3><p>اسم يتكرر من غير ما يتنسي</p></div>
+      <div class="row rv"><div class="ix">٠٤</div><h3>الموشن</h3><p>حركة تبيع في ٦ ثواني</p></div>
+      <div class="row rv"><div class="ix">٠٥</div><h3>المونتاج</h3><p>قصة في ٣٠ ثانية</p></div>
+      <div class="row rv"><div class="ix">٠٦</div><h3>تحسين محركات البحث</h3><p>ظهور من غير إعلان</p></div>
+      <div class="row rv"><div class="ix">٠٧</div><h3>صناعة المحتوى</h3><p>محتوى يستاهل يتفرج عليه</p></div>
+      <div class="row rv"><div class="ix">٠٨</div><h3>إدارة السوشيال</h3><p>حضور، مش منشورات</p></div>
+      <div class="row rv"><div class="ix">٠٩</div><h3>حلول الأعمال</h3><p>قرار مبني على رقم</p></div>
+    </div>
+    <div class="foot-band" style="padding:18px 0 90px;display:flex;justify-content:space-between"><span class="mono">[ السعر ] — بعد التشخيص</span><span class="mono">كل الأرقام [ ] لحد ما تُملأ</span></div>
+  </div>
+</section>
+
+<section class="sec" id="ledger">
+  <div class="wrap">
+    <div class="sec-head"><span class="mono num">٠٥ — السجل</span><span class="mono">سجل الحناكة · أسبوع [ ]</span></div>
+    <h2 class="rv">السجل اللي بيتفتح <em>كل أسبوع</em></h2>
+    <p class="lead rv">مفيش رأي في السجل. فيه رقم من حسابك، وتاريخ، ومصدر. اللي مكتوب هنا هو اللي بنتحاسب عليه في آخر ٩٠ يوم.</p>
+    <div class="ledger">
+      <div class="lhead"><div>البند</div><div>اللي بيتسجل</div><div>قبل</div><div>بعد</div><div>المصدر</div></div>
+      <div class="lrow rv"><div class="k">تكلفة الطلب</div><div>كل ريال إعلان بيرجّع كام طلب</div><div class="v">[ ]</div><div class="v">[ ]</div><div class="u">حساب الإعلانات</div></div>
+      <div class="lrow rv"><div class="k">نسبة التحويل</div><div>من كل ١٠٠ زيارة، كام واحد اشترى</div><div class="v">[ ]</div><div class="v">[ ]</div><div class="u">تحليلات المتجر</div></div>
+      <div class="lrow rv"><div class="k">قيمة السلة</div><div>متوسط اللي بيتدفع في الطلب</div><div class="v">[ ]</div><div class="v">[ ]</div><div class="u">تحليلات المتجر</div></div>
+      <div class="lrow rv"><div class="k">الطلبات</div><div>عدد الطلبات المؤكدة، مش المهتمين</div><div class="v">[ ]</div><div class="v">[ ]</div><div class="u">المتجر</div></div>
+      <div class="lrow rv"><div class="k">الوصول</div><div>عدد الناس اللي شافت الإعلان فعلًا</div><div class="v">[ ]</div><div class="v">[ ]</div><div class="u">المنصات</div></div>
+      <div class="lrow rv"><div class="k">الرجوع</div><div>كام واحد اشترى أكتر من مرة</div><div class="v">[ ]</div><div class="v">[ ]</div><div class="u">المتجر</div></div>
+    </div>
+    <div class="foot-band" style="padding:18px 0 90px;display:flex;justify-content:space-between"><span class="mono">السجل بيتفتح كل يوم أحد</span><span class="mono">أي بند مالوش مصدر، بيتشال</span></div>
+  </div>
+</section>
+
+<section class="sec" id="plan">
+  <div class="wrap">
+    <div class="sec-head"><span class="mono num">٠٦ — الخطة</span><span class="mono">٩٠ يوم · ثلاث مراحل</span></div>
+    <h2 class="rv">تسعين يوم، بترتيب <em>مش بقائمة</em></h2>
+    <p class="lead rv">أول شهر بنوقف النزيف، التاني بنفتح باب واحد، التالت بنوسّع اللي نجح. اللي بيتغيّر بين المراحل هو الميزانية والتركيز، مش الكلام.</p>
+    <div class="phases">
+      <div class="phase rv"><div class="ph"><b>نوقف النزيف</b><span>١ – ٣٠</span></div><ul><li>نقفل الحملات اللي مش بترجّع</li><li>التتبع على الطلب مش على الضغط</li><li>نصلّح صفحة المنتج الأساسية</li><li>نكتب المقياس ونعلنه</li></ul></div>
+      <div class="phase rv"><div class="ph"><b>نفتح الباب</b><span>٣١ – ٦٠</span></div><ul><li>حملة على الباب اللي اخترناه</li><li>كرييتيف جديد كل أسبوعين</li><li>تجربة سعر أو عرض واحد</li><li>مراجعة أسبوعية على السجل</li></ul></div>
+      <div class="phase rv"><div class="ph"><b>نوسّع الرابح</b><span>٦١ – ٩٠</span></div><ul><li>نضاعف اللي جاب طلبات</li><li>نشيل اللي مش جاب</li><li>الباب التاني لو الأول اتظبط</li><li>خطة الربع الجاي بأرقام</li></ul></div>
+    </div>
+    <div class="foot-band" style="padding:18px 0 90px"><span class="mono">تقرير واحد كل أسبوع · قرار واحد مطلوب منك</span></div>
+  </div>
+</section>
+
+<section class="sec" id="measure">
+  <div class="wrap">
+    <div class="sec-head"><span class="mono num">٠٧ — القياس</span><span class="mono">أربعة أرقام بس</span></div>
+    <h2 class="rv">بنقيس أربعة. الباقي <em>بيتفرج عليه</em>.</h2>
+    <p class="lead rv">أي رقم مش داخل في القرار، مش بنحطه في التقرير. الأربعة دول هما اللي بيقولوا الباب اتفتح ولا لسه.</p>
+    <div class="figs">
+      <div class="fig rv"><b>[ ]</b><span>تكلفة الطلب</span><p>كل ريال إعلان بيرجّع كام طلب مؤكد.</p></div>
+      <div class="fig rv"><b>[ ]</b><span>نسبة التحويل</span><p>من كل ١٠٠ زيارة، كام واحد خلّص شراء.</p></div>
+      <div class="fig rv"><b>[ ]</b><span>قيمة السلة</span><p>متوسط الطلب، وبيتحرك مع العرض مش مع الإعلان.</p></div>
+      <div class="fig rv"><b>[ ]</b><span>الرجوع</span><p>كام واحد رجع اشترى تاني من غير ما تدفع عليه.</p></div>
+    </div>
+    <div class="foot-band" style="padding:18px 0 90px"><span class="mono">الأرقام بتتعبأ من حسابك، مش من عندنا</span></div>
+  </div>
+</section>
+
+<section class="sec" id="price">
+  <div class="wrap">
+    <div class="sec-head"><span class="mono num">٠٨ — السعر</span><span class="mono">السعر بعد الملف · لا قبله</span></div>
+    <h2 class="rv">السعر بيتكتب بعد ما <em>نشوف الرقم</em></h2>
+    <p class="lead rv">عشان كده مش هتلاقي أرقام هنا. الباقة بتتحدد على الباب اللي هيتفتح، ومكتوبة في آخر صفحة من ملف التشخيص.</p>
+    <div class="prices">
+      <div class="prow rv"><div class="nm"><h3>تشخيص</h3><span>١٤ يوم · مرة واحدة</span></div><div class="inc">قراءة الأرقام · تحديد الباب · خطة ٩٠ يوم · جلسة مراجعة</div><div class="amt">[ ] ريال</div></div>
+      <div class="prow hot rv"><div class="nm"><h3>باب واحد</h3><span>٩٠ يوم · شهري</span></div><div class="inc">خطة شهرية · كرييتيف · إدارة الحملات · سجل أسبوعي</div><div class="amt">[ ] ريال / شهر</div></div>
+      <div class="prow rv"><div class="nm"><h3>الشراكة</h3><span>٦ شهور فأكثر</span></div><div class="inc">الأبواب الأربعة بالترتيب · كل الخدمات التسعة · فريق مخصص</div><div class="amt">[ ] ريال / شهر</div></div>
+    </div>
+    <div class="foot-band" style="padding:20px 0 90px;display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap"><span class="mono">مفيش نسبة من المبيعات · مفيش تجديد تلقائي</span><span class="mono">الأسعار بتتحدد من يوسف · [ ]</span></div>
+  </div>
+</section>
+
+<section class="sec" id="not">
+  <div class="wrap">
+    <div class="sec-head"><span class="mono num">٠٩ — ما لا نعمله</span><span class="mono">قائمة الرفض</span></div>
+    <h2 class="rv">حاجات إحنا <em>مش بنعملها</em></h2>
+    <p class="lead rv">الرفض جزء من العرض. اللي مكتوب هنا هو اللي بيخلّي الباقي يبان بجد.</p>
+    <div class="nots">
+      <div class="not rv"><i>✕</i><div><s>وعود بنتيجة في أول اجتماع.</s> مفيش رقم بنقوله قبل ما نشوف حسابك.</div></div>
+      <div class="not rv"><i>✕</i><div><s>تقارير ملهاش مصدر.</s> أي بند في السجل لازم يتحلّ لرقم من منصة أو حساب.</div></div>
+      <div class="not rv"><i>✕</i><div><s>إعلانات على حسابات مش بتاعتك.</s> الحساب باسمك، وإنت اللي مالك الوصول.</div></div>
+      <div class="not rv"><i>✕</i><div><s>عقود بتتجدد لوحدها.</s> كل شهر بيتجدد بموافقة، أو بيقف.</div></div>
+      <div class="not rv"><i>✕</i><div><s>أرقام عملاء تانيين في العرض بتاعك.</s> ولا اسم عميل من غير إذنه.</div></div>
+      <div class="not rv"><i>✕</i><div><s>شغل من غير مقياس.</s> لو مفيش رقم نتفق عليه، مفيش تنفيذ.</div></div>
+    </div>
+    <div class="foot-band" style="padding:20px 0 90px"><span class="mono">لو حاجة من دول مطلوبة، إحنا مش الوكالة المناسبة</span></div>
+  </div>
+</section>
+
+<section class="cta" id="contact">
+  <div class="wrap">
+    <div class="sec-head"><span class="mono num">١٠ — الطلب</span><span class="mono">ملف رقم [ ]</span></div>
+    <h2 class="rv">ابعت المتجر.<br>وإحنا نبدأ <em>من هناك</em>.</h2>
+    <p class="lead rv">مش بنسأل عن ميزانية في أول رسالة، ومش بنبعت عرض قبل ما نشوف الرقم.</p>
+    <div class="cfield rv">
+      <div class="lbl"><span class="mono">لينك المتجر أو الحساب</span><span class="mono">[ ٠١ / ٠١ ]</span></div>
+      <div class="in">
+        <input id="link" type="text" placeholder="https://" aria-label="لينك المتجر">
+        <button type="button" id="sendBtn">ابدأ التشخيص
+          <svg width="17" height="10" viewBox="0 0 18 10" fill="none"><path d="M17 5H1M1 5l5-4M1 5l5 4" stroke="currentColor" stroke-width="1.2"/></svg>
+        </button>
+      </div>
+      <p class="say" id="say">الفورم شكلي ومش بيبعت بيانات. لحد ما نربطه، ابعت على القناة اللي تحت.</p>
+    </div>
+    <div class="cmeta">
+      <div>واتساب — <a href="#">[ رقم الواتساب ]</a></div>
+      <div>بريد — <a href="#">[ البريد ]</a></div>
+      <div>المدينة — [ المدينة ]</div>
+      <div>الرد — خلال يوم عمل</div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="f-in">
+      <a class="brand" href="#top"><s>▪</s> المحنك</a>
+      <div class="f-links"><a href="#diag">التشخيص</a><a href="#svc">الخدمات</a><a href="#price">السعر</a><a href="#not">ما لا نعمله</a></div>
+      <span class="mono">٢٠٢٦ · ملف رقم [ ]</span>
+    </div>
+    <p class="f-note">كل الأرقام في الصفحة دي محجوزة [ ] لحد ما تُملأ من حسابات حقيقية وبإذن أصحابها. مفيش رقم عميل، ولا حالة نجاح، ولا لوجو شركة، اتنشر من غير موافقة مكتوبة. الصور هنا خلفيات مجرّدة من صنع المحنك — مش شغل عملاء.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var plate = document.getElementById('plate');
+  var raf = 0;
+  function onScroll(){
+    if (raf || !plate) return;
+    raf = requestAnimationFrame(function(){
+      var y = window.scrollY;
+      plate.style.transform = 'translate3d(0,' + (y * 0.16) + 'px,0) scale(' + (1.04 + Math.min(y,1600) * 0.00004) + ')';
+      raf = 0;
+    });
+  }
+  if (!reduce) { window.addEventListener('scroll', onScroll, {passive:true}); onScroll(); }
+
+  var rv = document.querySelectorAll('.rv');
+  if (reduce || !('IntersectionObserver' in window)) {
+    rv.forEach(function(el){ el.classList.add('in'); });
+  } else {
+    var io = new IntersectionObserver(function(es){
+      es.forEach(function(e){ if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, {rootMargin:'0px 0px -8% 0px', threshold:0.08});
+    rv.forEach(function(el, i){ el.style.transitionDelay = Math.min(i % 5, 4) * 60 + 'ms'; io.observe(el); });
+  }
+
+  var b = document.getElementById('sendBtn'), say = document.getElementById('say'), inp = document.getElementById('link');
+  if (b) b.addEventListener('click', function(){
+    var v = inp && inp.value.trim();
+    say.textContent = v ? ('الطلب ما اتبعتش — الفورم مش مربوط بقناة لسه. ابعت اللينك على [ رقم الواتساب ] أو [ البريد ] فوق.') : 'حط لينك المتجر الأول، وبعدها ابعت على [ رقم الواتساب ] أو [ البريد ] — الفورم مش بيبعت لوحده.';
+    say.classList.add('on');
+  });
+})();
+</script>
+</body>
+</html>
